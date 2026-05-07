@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #EEF2FF;
+  --foreground: #0D1635;
+  --card: #FFFFFF;
+  --card-foreground: #0D1635;
+  --primary: #1B2B6B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF2FF;
+  --secondary-foreground: #1B2B6B;
+  --muted: #F3F6FF;
+  --muted-foreground: #6874A0;
+  --accent: #F59E0B;
+  --accent-foreground: #78350F;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #D6DFFC;
+  --input: #E4EAFC;
+  --ring: #1B2B6B;
+  --radius: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #EEF2FF;
+  color: #0D1635;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #EEF2FF; }
+::-webkit-scrollbar-thumb { background: #B8C4ED; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #1B2B6B; }
+
+.glass-light { background: rgba(255,255,255,0.8); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.9); }
+.glass-dark { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); }
+.score-glow { box-shadow: 0 0 24px rgba(27,43,107,0.2); }
+.card-shadow { box-shadow: 0 1px 3px rgba(13,22,53,0.06), 0 4px 16px rgba(13,22,53,0.06); }
+.card-shadow-hover { box-shadow: 0 4px 24px rgba(13,22,53,0.12), 0 1px 3px rgba(13,22,53,0.06); }
+.orange-cap { background: linear-gradient(135deg, #F97316, #EA580C); }
+.purple-cap { background: linear-gradient(135deg, #9333EA, #7C3AED); }
+.live-dot { animation: livePulse 1.5s ease-in-out infinite; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Hero dot pattern */
+.hero-dots {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up { animation: fadeUp 0.6s ease-out forwards; }
+
+@keyframes fadeInOut {
+  0%   { opacity: 0; transform: scale(0.7); }
+  20%  { opacity: 1; transform: scale(1.05); }
+  70%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
